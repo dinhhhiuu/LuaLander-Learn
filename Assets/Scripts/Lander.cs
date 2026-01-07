@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,7 @@ public class Lander : MonoBehaviour {
     public event EventHandler OnBeforeForce;
 
     private Rigidbody2D landerRigidbody2D;
+    private float fuelAmount = 10f;
 
     private void Awake() {
         landerRigidbody2D = GetComponent<Rigidbody2D>();
@@ -19,6 +21,19 @@ public class Lander : MonoBehaviour {
     // Update is called once per frame
     private void FixedUpdate() {
         OnBeforeForce?.Invoke(this, EventArgs.Empty);
+
+        Debug.Log("Fuel Amount: " + fuelAmount);
+        if (fuelAmount <= 0f) {
+            // No fuel
+            return;
+        }
+
+        if (Keyboard.current.upArrowKey.isPressed 
+            || Keyboard.current.leftArrowKey.isPressed 
+            || Keyboard.current.rightArrowKey.isPressed) {
+                // Pressing any input
+            ConsumFuel();
+        }
 
         if (Keyboard.current.upArrowKey.isPressed) {
             float force = 700f;
@@ -75,4 +90,17 @@ public class Lander : MonoBehaviour {
 
         Debug.Log("Score: " + score);
     }
+
+    private void OnTriggerEnter2D(Collider2D collider2D) {
+        if (collider2D.gameObject.TryGetComponent(out FuelPickup fuelPickup)) {
+            float addFuelAmount = 10f;
+            fuelAmount += addFuelAmount;
+            fuelPickup.DestroySelf();
+        }
+    }
+
+    private void ConsumFuel() {
+        float fuelConsumptionAmount = 1f;
+        fuelAmount -= fuelConsumptionAmount * Time.deltaTime;
+    } 
 }
