@@ -69,9 +69,10 @@ public class Lander : MonoBehaviour {
         switch (state) {
             default:
             case State.WaitingToStart:
-                if (Keyboard.current.upArrowKey.isPressed 
-                    || Keyboard.current.leftArrowKey.isPressed 
-                    || Keyboard.current.rightArrowKey.isPressed) {
+                if (GameInput.Instance.IsUpActionPressed()
+                    || GameInput.Instance.IsRightActionPressed()
+                    || GameInput.Instance.IsLeftActionPressed()
+                    || GameInput.Instance.GetMovementInputVector2() != Vector2.zero) {
                     // Pressing any input
                     landerRigidbody2D.gravityScale = GRAVITY_NORMAL;
                     SetState(State.Normal);
@@ -83,24 +84,26 @@ public class Lander : MonoBehaviour {
                     return;
                 }
 
-                if (Keyboard.current.upArrowKey.isPressed 
-                    || Keyboard.current.leftArrowKey.isPressed 
-                    || Keyboard.current.rightArrowKey.isPressed) {
+                if (GameInput.Instance.IsUpActionPressed()
+                    || GameInput.Instance.IsRightActionPressed()
+                    || GameInput.Instance.IsLeftActionPressed()
+                    || GameInput.Instance.GetMovementInputVector2() != Vector2.zero) {
                     // Pressing any input
                     ConsumFuel();
                 }
 
-                if (Keyboard.current.upArrowKey.isPressed) {
+                float gamepadDeadzone = .4f;
+                if (GameInput.Instance.IsUpActionPressed() || GameInput.Instance.GetMovementInputVector2().y > gamepadDeadzone) {
                     float force = 700f;
                     landerRigidbody2D.AddForce(force * transform.up * Time.deltaTime);
                     OnUpForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (Keyboard.current.leftArrowKey.isPressed) {
+                if (GameInput.Instance.IsLeftActionPressed() || GameInput.Instance.GetMovementInputVector2().x < -gamepadDeadzone) {
                     float turnSpeed = +100f;
                     landerRigidbody2D.AddTorque(turnSpeed * Time.deltaTime);
                     OnLeftForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (Keyboard.current.rightArrowKey.isPressed) {
+                if (GameInput.Instance.IsRightActionPressed() || GameInput.Instance.GetMovementInputVector2().x > gamepadDeadzone) {
                     float turnSpeed = -100f;
                     landerRigidbody2D.AddTorque(turnSpeed * Time.deltaTime);
                     OnRightForce?.Invoke(this, EventArgs.Empty);

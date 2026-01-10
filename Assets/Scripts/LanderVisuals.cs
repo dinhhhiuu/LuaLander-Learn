@@ -51,11 +51,11 @@ public class LanderVisuals : MonoBehaviour {
     }
 
     private void Lander_OnLeftForce(object sender, System.EventArgs e) {
-        SetEnabledThrusterParticleSystem(leftThrusterParticles, false);
+        SetEnabledThrusterParticleSystem(leftThrusterParticles, true);
     }
 
     private void Lander_OnRightForce(object sender, System.EventArgs e) {
-        SetEnabledThrusterParticleSystem(leftThrusterParticles, true);
+        SetEnabledThrusterParticleSystem(rightThrusterParticles, true);
     }
 
     private void SetEnabledThrusterParticleSystem(ParticleSystem particleSystem, bool enabled) {
